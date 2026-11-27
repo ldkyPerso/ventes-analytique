@@ -1,0 +1,4 @@
+# Fichiers à ne jamais enregistrer dans Git
+.env
+*.log
+.vscode/
