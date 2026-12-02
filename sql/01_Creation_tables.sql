@@ -6,4 +6,12 @@ CREATE TABLE IF NOT EXISTS clients (
     courriel      VARCHAR(200),
     ville         VARCHAR(100),
     date_creation DATE
+
+
+
+CREATE TABLE IF NOT EXISTS produits (
+    produit_id  INTEGER,
+    nom         VARCHAR(100),
+    categorie   VARCHAR(50),
+    prix        NUMBER(10, 2)
 );
