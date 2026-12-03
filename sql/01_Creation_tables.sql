@@ -12,6 +12,6 @@ CREATE TABLE IF NOT EXISTS clients (
 CREATE TABLE IF NOT EXISTS produits (
     produit_id  INTEGER,
     nom         VARCHAR(100),
-    categorie   VARCHAR(50),
+    categorie   VARCHAR(80),
     prix        NUMBER(10, 2)
 );
