@@ -6,3 +6,4 @@ sql/ : scripts de création et de transformation des tables
 Documentation détaillée : voir le wiki du projet
 
 Auteur : Léandre
+- Auteur : Leandre
