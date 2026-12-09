@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS clients (
     courriel      VARCHAR(200),
     ville         VARCHAR(100),
     date_creation DATE
-
+);
 
 
 CREATE TABLE IF NOT EXISTS produits (
