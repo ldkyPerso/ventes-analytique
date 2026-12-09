@@ -1,3 +1,3 @@
-create TABLE IF NOT EXISTS test_style (
+CREATE TABLE IF NOT EXISTS test_style (
     id INTEGER
 );
