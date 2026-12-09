@@ -1,0 +1,5 @@
+commande_id,client_id,produit_id,date_commande,quantite,montant
+200,1,10,2025-08-01,1,18.50
+201,2,11,2025-08-02,deux,90.00
+202,3,12,2025-08-35,1,9.75
+203,4,13,2025-08-04,2,24.00
