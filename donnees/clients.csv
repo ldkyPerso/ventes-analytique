@@ -1,0 +1,11 @@
+client_id,nom,courriel,ville,date_creation
+1,Marie Tremblay,marie@exemple.com,Montreal,2025-01-15
+2,Jean Gagnon,jean@exemple.com,Quebec,2025-03-02
+3,Aicha Diallo,aicha@exemple.com,Toronto,2025-06-20
+4,Luc Bouchard,luc@exemple.com,Laval,2025-02-11
+5,Sophie Roy,sophie@exemple.com,Gatineau,2025-04-05
+6,Karim Haddad,karim@exemple.com,Montreal,2025-04-28
+7,Emma Wilson,emma@exemple.com,Ottawa,2025-05-14
+8,Paul Cote,paul@exemple.com,Sherbrooke,2025-05-30
+9,Nadia Kone,nadia@exemple.com,Montreal,2025-06-08
+10,Olivier Pelletier,olivier@exemple.com,Quebec,2025-06-25
