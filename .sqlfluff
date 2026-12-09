@@ -1,0 +1,4 @@
+[sqlfluff]
+dialect = snowflake
+# Règle vérifiée : mots-clés SQL tous en majuscules ou tous en minuscules
+rules = CP01
