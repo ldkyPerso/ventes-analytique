@@ -1,0 +1,39 @@
+-- Automatisation : chaque nuit, ajouter les nouvelles commandes a FAIT_VENTES
+-- A executer avec le role SYSADMIN, apres 07_securite.sql
+
+USE ROLE SYSADMIN;
+USE WAREHOUSE WH_FORMATION;
+USE DATABASE VENTES_DB;
+
+-- 1. Stream : enregistre les lignes ajoutees a BRUT.COMMANDES
+CREATE STREAM IF NOT EXISTS BRUT.STR_COMMANDES
+ON TABLE BRUT.COMMANDES
+COMMENT = 'Nouvelles commandes depuis le dernier traitement';
+
+-- 2. Tache : chaque nuit a 2 h (heure de Toronto), s'il y a du nouveau
+CREATE OR REPLACE TASK ANALYTIQUE.TSK_AJOUTER_VENTES
+    WAREHOUSE = WH_FORMATION
+    SCHEDULE = 'USING CRON 0 2 * * * America/Toronto'
+    COMMENT = 'Ajoute les nouvelles commandes a FAIT_VENTES'
+WHEN
+    SYSTEM$STREAM_HAS_DATA('BRUT.STR_COMMANDES')
+AS
+    INSERT INTO ANALYTIQUE.FAIT_VENTES
+    SELECT
+        S.COMMANDE_ID,
+        DD.CLE_DATE,
+        DC.CLE_CLIENT,
+        DP.CLE_PRODUIT,
+        S.QUANTITE,
+        S.MONTANT
+    FROM BRUT.STR_COMMANDES AS S
+    INNER JOIN ANALYTIQUE.DIM_CLIENT AS DC ON S.CLIENT_ID = DC.CLIENT_ID
+    INNER JOIN ANALYTIQUE.DIM_PRODUIT AS DP ON S.PRODUIT_ID = DP.PRODUIT_ID
+    INNER JOIN ANALYTIQUE.DIM_DATE AS DD ON S.DATE_COMMANDE = DD.DATE_JOUR
+    WHERE
+        S.METADATA$ACTION = 'INSERT'
+        AND S.QUANTITE > 0
+        AND S.MONTANT IS NOT NULL;
+
+-- 3. Une tache est creee suspendue : on l'active
+ALTER TASK ANALYTIQUE.TSK_AJOUTER_VENTES RESUME;
